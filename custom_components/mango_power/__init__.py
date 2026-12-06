@@ -191,3 +191,18 @@ async def async_unload_entry(hass: HomeAssistant, entry: MangoConfigEntry) -> bo
         if getattr(coord, "ble_link", None):
             await coord.ble_link.stop()
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    entry: MangoConfigEntry,
+    device_entry,
+) -> bool:
+    """Allow a device (e.g. a sold or retired unit) to be deleted from the UI.
+
+    Returns True so Home Assistant permits removing any Mango Power device from
+    the device registry. A unit still present on the cloud account is recreated
+    on the next refresh, so remove it from the Mango app first to make the
+    deletion permanent.
+    """
+    return True
